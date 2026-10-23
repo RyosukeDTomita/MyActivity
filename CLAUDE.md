@@ -18,6 +18,7 @@ This repository contains a Next.js personal portfolio website. Here are the deve
 - `src/app/sitemap.ts` - sitemap.xmlの生成
 - `src/data/site.ts` - 公開URL(basePath込み)とOG画像URLの定義
 - `src/components/BrandIcons.tsx` - GitHub/LinkedInのブランドアイコン(lucide-react v1で削除されたためインラインSVGで保持)
+- `src/app/icon.png` - favicon(256x256、`~/Slidev`の`favicon.png`と同じ画像。Next.jsのファイル規約でbasePath込みの`<link rel="icon">`が自動生成される)
 - `public/images/` - Static images directory(`og-image.png`は1200x630のOGP画像)
 - `e2e/` - Playwright E2Eテスト
 - `README.md` - Project documentation

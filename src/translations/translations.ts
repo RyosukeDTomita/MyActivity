@@ -3,7 +3,7 @@ export const translations = {
     profile: {
       name: "Ryosuke Tomita(sigma)",
       title: "Software Engineer (Security)",
-      description: "Engineer at a systems integration company. Writing Haskell at night once my kids are asleep is my hobby. Interested in crafting beautiful code through high-level abstractions grounded in functional programming.\nThis interest began while developing and maintaining authentication infrastructure as a security engineer, where I keenly felt both the difficulty and the importance of translating business logic into code clearly.\nTo share technical knowledge, including functional programming, I have written over 190 tech blog posts on Qiita and organize internal and external conferences.\nMy goals are to revive enthusiasm for functional programming in the AI era and to work with Haskell professionally.",
+      description: "Engineer at a systems integration company. Writing Haskell at night once my kids are asleep is my hobby. Interested in crafting beautiful code through high-level abstractions grounded in functional programming.\nThis interest began while developing and maintaining authentication infrastructure as a security engineer, where I keenly felt both the difficulty and the importance of translating business logic into code clearly.\nTo share technical knowledge, including functional programming, I have written over 190 tech blog posts on Qiita and organize internal and external conferences.\nMy goals are to revive enthusiasm for Haskell in the AI era and to work with it professionally.",
       location: "Tokyo, Japan",
       joinDate: "Active since 2022",
       links: {
@@ -102,7 +102,7 @@ export const translations = {
     profile: {
       name: "Ryosuke Tomita(sigma)",
       title: "Software Engineer (Security)",
-      description: "SI企業で働くエンジニア。子供が寝静まった夜にHaskellを書くのが趣味。関数型プログラミングの知見を活かした高度な抽象化により、美しいコードを生み出すことに興味がある。\nきっかけはセキュリティエンジニアとして認証基盤の開発/保守に取り組んだ際に、業務ロジックを明快にコードに落とし込むことの難しさと重要性を痛感したため。\n関数型を含む技術的な知見を広めるために、190以上の技術ブログ(Qiita)の執筆や社内/社外カンファレンスの運営にも取り組む。\nAI時代に関数型プログラミングを再度盛り上げることと、Haskellを仕事にすることが目標。",
+      description: "SI企業で働くエンジニア。子供が寝静まった夜にHaskellを書くのが趣味。関数型プログラミングの知見を活かした高度な抽象化により、美しいコードを生み出すことに興味がある。\nきっかけはセキュリティエンジニアとして認証基盤の開発/保守に取り組んだ際に、業務ロジックを明快にコードに落とし込むことの難しさと重要性を痛感したため。\n関数型を含む技術的な知見を広めるために、190以上の技術ブログ(Qiita)の執筆や社内/社外カンファレンスの運営にも取り組む。\nAI時代にHaskellを再度盛り上げることと、仕事にすることが目標。",
       location: "Tokyo, Japan",
       joinDate: "Active since 2022",
       links: {
