@@ -96,7 +96,7 @@ export default function Home() {
               {t.joinDate}
             </div>
           </div>
-          <p className="text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed whitespace-pre-line text-left">
             {t.description}
           </p>
           <div className="mt-6">

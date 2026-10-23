@@ -1,9 +1,57 @@
 'use client';
 
-import { Calendar, ExternalLink, Presentation, Podcast, Music, Play, BookOpen, Hash, Trophy } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import Image from 'next/image';
+import { Calendar, ExternalLink, Presentation, Podcast, Music, Play, BookOpen, Hash, Trophy, ChevronDown } from 'lucide-react';
 import { ltPresentations, podcastAppearances, sessions, techBlogPosts, internalStudySessions, atCoderMilestones, getYouTubeEmbedUrl } from '@/data/activitiesData';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations/translations';
+import { GithubIcon } from '@/components/BrandIcons';
+
+// 自分のリポジトリを除いた、マージ済みPRの一覧
+const ossContributionsUrl = 'https://github.com/pulls?q=is:pr+is:merged+author:RyosukeDTomita+-user:RyosukeDTomita';
+
+interface CollapsibleSectionProps {
+  title: string;
+  items: ReactNode[];
+  // 折りたたみ時に表示するitemsの位置
+  featuredIndex?: number;
+  showMoreLabel: string;
+  showLessLabel: string;
+}
+
+// 1件だけを表示し、残りはボタンで展開する。
+// 見出しだけの折りたたみだと中身があることに気づきにくいため、1件は常に見せる
+function CollapsibleSection({ title, items, featuredIndex = 0, showMoreLabel, showLessLabel }: CollapsibleSectionProps) {
+  const [expanded, setExpanded] = useState(false);
+  const hiddenCount = items.length - 1;
+
+  return (
+    <div className="mb-12">
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+        {title}
+      </h2>
+      <div className="space-y-6">
+        {expanded ? items : items[featuredIndex]}
+      </div>
+      {hiddenCount > 0 && (
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors"
+          >
+            <span className="font-medium">
+              {expanded ? showLessLabel : `${showMoreLabel}(+${hiddenCount})`}
+            </span>
+            <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Activities() {
   const { language } = useLanguage();
@@ -11,83 +59,102 @@ export default function Activities() {
 
   return (
     <div className="space-y-8 animate-fade-in-up">
-      {/* Podcast Appearances Section */}
+      {/* OSS Contributions Section */}
       <div className="mb-12">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
-          聴くエンジニアtype
+          {t.ossContributions}
         </h2>
-        
-        <div className="space-y-6">
-          {podcastAppearances.map((podcast, index) => (
-            <div
-              key={index}
-              style={{ animationDelay: `${0.1 * index}s` }}
-              className="animate-fade-in-left bg-white dark:bg-slate-800 rounded-xl p-6 shadow-md border border-gray-200 dark:border-slate-700"
-            >
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-                {podcast.title}
-              </h3>
-              
-              {podcast.date && (
-                <div className="flex items-center text-gray-600 dark:text-gray-400 mb-4">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  <span className="text-sm">{podcast.date}</span>
-                </div>
-              )}
-              
-              <div className="flex flex-wrap gap-4">
-                {podcast.links.podcast && (
-                  <a
-                    href={podcast.links.podcast}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
-                  >
-                    <Podcast className="w-4 h-4" />
-                    <span>Apple Podcast</span>
-                  </a>
-                )}
-                
-                {podcast.links.amazonMusic && (
-                  <a
-                    href={podcast.links.amazonMusic}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
-                  >
-                    <Music className="w-4 h-4" />
-                    <span>Amazon Music</span>
-                  </a>
-                )}
-                
-                {podcast.links.spotify && (
-                  <a
-                    href={podcast.links.spotify}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
-                  >
-                    <Music className="w-4 h-4" />
-                    <span>Spotify</span>
-                  </a>
-                )}
-                
-                {podcast.links.youtube && (
-                  <a
-                    href={podcast.links.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
-                  >
-                    <Play className="w-4 h-4" />
-                    <span>YouTube</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
+
+        <div className="animate-fade-in-left bg-white dark:bg-slate-800 rounded-xl p-6 shadow-md border border-gray-200 dark:border-slate-700">
+          <p className="text-gray-700 dark:text-gray-300 mb-4">
+            {t.ossContributionsDescription}
+          </p>
+          <a
+            href={ossContributionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            <GithubIcon className="w-4 h-4" />
+            <span>Merged Pull Request</span>
+          </a>
         </div>
       </div>
+
+      {/* Podcast Appearances Section */}
+      <CollapsibleSection
+        title="聴くエンジニアtype"
+        showMoreLabel={t.showMore}
+        showLessLabel={t.showLess}
+        items={podcastAppearances.map((podcast, index) => (
+          <div
+            key={index}
+            style={{ animationDelay: `${0.1 * index}s` }}
+            className="animate-fade-in-left bg-white dark:bg-slate-800 rounded-xl p-6 shadow-md border border-gray-200 dark:border-slate-700"
+          >
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+              {podcast.title}
+            </h3>
+            
+            {podcast.date && (
+              <div className="flex items-center text-gray-600 dark:text-gray-400 mb-4">
+                <Calendar className="w-4 h-4 mr-2" />
+                <span className="text-sm">{podcast.date}</span>
+              </div>
+            )}
+            
+            <div className="flex flex-wrap gap-4">
+              {podcast.links.podcast && (
+                <a
+                  href={podcast.links.podcast}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  <Podcast className="w-4 h-4" />
+                  <span>Apple Podcast</span>
+                </a>
+              )}
+              
+              {podcast.links.amazonMusic && (
+                <a
+                  href={podcast.links.amazonMusic}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  <Music className="w-4 h-4" />
+                  <span>Amazon Music</span>
+                </a>
+              )}
+              
+              {podcast.links.spotify && (
+                <a
+                  href={podcast.links.spotify}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  <Music className="w-4 h-4" />
+                  <span>Spotify</span>
+                </a>
+              )}
+              
+              {podcast.links.youtube && (
+                <a
+                  href={podcast.links.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  <Play className="w-4 h-4" />
+                  <span>YouTube</span>
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      />
 
       {/* Sessions Section */}
       <div className="mb-12">
@@ -138,20 +205,33 @@ export default function Activities() {
                   <span>{t.material}</span>
                 </a>
               </div>
+
+              {session.image && (
+                <div className="mt-4 w-full md:w-1/2">
+                  <Image
+                    src={session.image}
+                    alt={session.title}
+                    width={680}
+                    height={510}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="w-full h-auto rounded-lg"
+                  />
+                </div>
+              )}
             </div>
           ))}
         </div>
       </div>
 
       {/* LT Presentations Section */}
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
-        {t.ltPresentations}
-      </h2>
-      
-      <div className="space-y-6">
-        {ltPresentations.map((lt, index) => {
+      <CollapsibleSection
+        title={t.ltPresentations}
+        featuredIndex={Math.max(0, ltPresentations.findIndex((lt) => lt.featured))}
+        showMoreLabel={t.showMore}
+        showLessLabel={t.showLess}
+        items={ltPresentations.map((lt, index) => {
           const embedUrl = lt.youtubeUrl ? getYouTubeEmbedUrl(lt.youtubeUrl) : null;
-          
+        
           return (
             <div
               key={index}
@@ -161,12 +241,12 @@ export default function Activities() {
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4 whitespace-pre-line">
                 {lt.title}
               </h3>
-              
+            
               <div className="flex items-center text-gray-600 dark:text-gray-400 mb-4">
                 <Calendar className="w-4 h-4 mr-2" />
                 <span className="text-sm">{lt.date}</span>
               </div>
-              
+            
               <div className="flex flex-wrap gap-4 mb-4">
                 <a
                   href={lt.eventUrl}
@@ -177,7 +257,7 @@ export default function Activities() {
                   <ExternalLink className="w-4 h-4" />
                   <span>{t.eventPage}</span>
                 </a>
-                
+              
                 <a
                   href={lt.slideUrl}
                   target="_blank"
@@ -188,7 +268,7 @@ export default function Activities() {
                   <span>{t.slides}</span>
                 </a>
               </div>
-              
+            
               {embedUrl && (
                 <div className="mt-4">
                   <div className="w-full md:w-1/2">
@@ -209,10 +289,10 @@ export default function Activities() {
             </div>
           );
         })}
-      </div>
+      />
 
       {/* Internal Study Sessions Section */}
-      <div className="mb-12 mt-12">
+      <div className="mb-12">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
           {t.internalStudySessions}
         </h2>

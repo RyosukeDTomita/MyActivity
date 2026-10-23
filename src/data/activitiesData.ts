@@ -4,6 +4,8 @@ export interface LTPresentation {
   eventUrl: string;
   slideUrl: string;
   youtubeUrl?: string;
+  // Activitiesタブで折りたたみ時にも表示する代表作。未指定なら先頭を表示する
+  featured?: boolean;
 }
 
 export interface PodcastAppearance {
@@ -40,6 +42,8 @@ export interface Session {
   eventName?: string;
   eventUrl: string;
   slideUrl: string;
+  // 登壇時の写真。public/images/配下のパス
+  image?: string;
 }
 
 export interface InternalStudySession {
@@ -100,7 +104,8 @@ export const sessions: Session[] = [
     title: "なぜ、Haskellは美しいと言われるのか?",
     eventName: "Netadashi Meetup #17",
     eventUrl: "https://peatix.com/event/5095532",
-    slideUrl: "https://ryosukedtomita.github.io/Slidev/2026-08-28/"
+    slideUrl: "https://ryosukedtomita.github.io/Slidev/2026-08-28/",
+    image: "./images/why-haskell-is-beautiful.webp"
   }
 ];
 
@@ -124,7 +129,8 @@ export const ltPresentations: LTPresentation[] = [
     title: "TDDでAIに設計イメージを伝える",
     eventUrl: "https://increments.connpass.com/event/351227/",
     slideUrl: "https://speakerdeck.com/ryosukedtomita/number-qiitabash-tdddeainishe-ji-imeziwochuan-eru",
-    youtubeUrl: "https://www.youtube.com/watch?v=lP9SbkZCDSI"
+    youtubeUrl: "https://www.youtube.com/watch?v=lP9SbkZCDSI",
+    featured: true
   },
   {
     date: "2025/04/14",
