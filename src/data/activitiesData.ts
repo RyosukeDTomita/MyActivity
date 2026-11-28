@@ -38,9 +38,12 @@ export interface AtCoderMilestone {
 
 export interface Session {
   date: string;
+  time?: string;
   title: string;
   eventName?: string;
   eventUrl: string;
+  // セッション一覧(タイムテーブル)のURL
+  sessionListUrl?: string;
   slideUrl: string;
   // 登壇時の写真。public/images/配下のパス
   image?: string;
@@ -99,6 +102,15 @@ export const podcastAppearances: PodcastAppearance[] = [
 
 // 新しいものが上に来るよう降順で管理する
 export const sessions: Session[] = [
+  {
+    date: "2026/11/28",
+    time: "14:15-15:00",
+    title: "インナーソースをAIに使ってもらい、高品質なアウトプットを量産したい!\n～Springベースの内製フレームワークチームでの取り組み紹介～",
+    eventName: "JJUG CCC 2026 Fall",
+    eventUrl: "https://ccc.java-users.jp/",
+    sessionListUrl: "https://sessionize.com/api/v2/o3lp3zi7/view/GridSmart",
+    slideUrl: "https://speakerdeck.com/ryosukedtomita/jjug-2026-fall-nri-sponsor"
+  },
   {
     date: "2026/08/28",
     title: "なぜ、Haskellは美しいと言われるのか?",

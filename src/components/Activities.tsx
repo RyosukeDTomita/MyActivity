@@ -182,6 +182,9 @@ export default function Activities() {
               <div className="flex items-center text-gray-600 dark:text-gray-400 mb-4">
                 <Calendar className="w-4 h-4 mr-2" />
                 <span className="text-sm">{session.date}</span>
+                {session.time && (
+                  <span className="text-xs ml-2">{session.time}</span>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-4">
@@ -195,6 +198,18 @@ export default function Activities() {
                   <span>{t.eventPage}</span>
                 </a>
 
+                {session.sessionListUrl && (
+                  <a
+                    href={session.sessionListUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>{t.sessionList}</span>
+                  </a>
+                )}
+
                 <a
                   href={session.slideUrl}
                   target="_blank"
@@ -202,7 +217,8 @@ export default function Activities() {
                   className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   <Presentation className="w-4 h-4" />
-                  <span>{t.material}</span>
+                  {/* Speaker Deckの資料は他セクションと表記を揃える */}
+                  <span>{session.slideUrl.startsWith('https://speakerdeck.com/') ? t.slides : t.material}</span>
                 </a>
               </div>
 
