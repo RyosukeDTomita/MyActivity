@@ -34,11 +34,11 @@ https://ryosukedtomita.github.io/MyActivity/
 
 ```shell
 cd MyActivity
-npm install
+pnpm install
 ```
 
 ```shell
-npm run dev
+pnpm run dev
 ```
 
 go to http://localhost:3000/MyActivity/

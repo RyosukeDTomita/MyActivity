@@ -1,0 +1,8 @@
+# 依存パッケージのinstallスクリプトは既定で実行されない。ここで明示的に許可/拒否を決める
+# sharp / unrs-resolverはoptionalDependenciesでビルド済みバイナリを取得するため、ビルドスクリプトは不要
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+# 公開から1日未満のバージョンは入れない。明示すると条件を満たす版が無い場合にinstallが失敗する(strict)
+minimumReleaseAge: 1440

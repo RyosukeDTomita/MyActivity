@@ -21,7 +21,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
+    command: 'pnpm run dev',
     url: `${BASE_URL}/MyActivity/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
