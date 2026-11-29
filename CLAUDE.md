@@ -5,11 +5,17 @@ This repository contains a Next.js personal portfolio website. Here are the deve
 ## Development Setup
 
 0. **Node.js**: Requires Node.js 20.9+ (CI uses 22, see `.github/workflows/deploy.yml`)
-1. **Dependencies**: Run `npm install` to install all required packages
-2. **Development server**: Use `npm run dev` to start the development server
-3. **Build**: Use `npm run build` to create a production build (static export to `out/`)
-4. **Lint**: Use `npm run lint` to check code quality (Next.js 16で`next lint`が廃止されたためESLint CLIを直接呼ぶ)
-5. **E2E Test**: Use `npm run test:e2e` to run Playwright tests (初回のみ`npx playwright install chromium`が必要)
+1. **Package manager**: pnpm(バージョンは`package.json`の`packageManager`で固定)。pnpm本体は`aqua i`で入る(`aqua.yaml`)
+2. **Dependencies**: Run `pnpm install` to install all required packages
+3. **Development server**: Use `pnpm run dev` to start the development server
+4. **Build**: Use `pnpm run build` to create a production build (static export to `out/`)
+5. **Lint**: Use `pnpm run lint` to check code quality (Next.js 16で`next lint`が廃止されたためESLint CLIを直接呼ぶ)
+6. **E2E Test**: Use `pnpm run test:e2e` to run Playwright tests (初回のみ`pnpm exec playwright install chromium`が必要)
+
+### pnpmの設定(`pnpm-workspace.yaml`)
+
+- `allowBuilds`: 依存パッケージのinstallスクリプトは既定で実行されず、未登録のものがあると`ERR_PNPM_IGNORED_BUILDS`で落ちる。依存を追加してこのエラーが出たら、本当にビルドが必要か確認してから`true`/`false`を追記する
+- `minimumReleaseAge: 1440`: 公開から1日未満のバージョンはinstallしない。リリース直後の版に上げたい場合は1日待つ
 
 ## Key Files
 
@@ -29,7 +35,7 @@ This repository contains a Next.js personal portfolio website. Here are the deve
 
 - 期待値は`src/translations/translations.ts`から直接importする。文面を編集してもテストは壊れない
 - 言語切り替えボタンは`data-testid="language-switcher"`で参照する
-- `playwright.config.ts`の`webServer`が`npm run dev`を自動起動する。`next.config.ts`の`basePath`があるため、URLは`/MyActivity/`配下(`/`は404)
+- `playwright.config.ts`の`webServer`が`pnpm run dev`を自動起動する。`next.config.ts`の`basePath`があるため、URLは`/MyActivity/`配下(`/`は404)
 
 ## SEO
 
@@ -77,6 +83,7 @@ This project is configured for GitHub Pages deployment:
 
 ### CI
 
+- CIは`pnpm/setup`でpnpmとNode.jsを入れ、`require-lockfile: true`で`pnpm-lock.yaml`どおりにinstallする(`actions/setup-node`は使わない)
 - `.github/workflows/test.yml` - E2E(Playwright)。`pull_request`で実行され、`workflow_call`で`deploy.yml`からも呼ばれる
 - `.github/workflows/deploy.yml` - `test` → `build` → `deploy`の順に実行。E2Eが落ちるとデプロイされない
 
