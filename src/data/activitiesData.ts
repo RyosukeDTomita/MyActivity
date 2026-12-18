@@ -4,7 +4,9 @@ export interface LTPresentation {
   eventUrl: string;
   slideUrl: string;
   youtubeUrl?: string;
-  // Activitiesタブで折りたたみ時にも表示する代表作。未指定なら先頭を表示する
+  // 発表時間(例: "5分")。日付の横に表示する
+  duration?: string;
+  // Activitiesタブで折りたたみ時に最新(先頭)と並べて表示する代表作。未指定なら先頭だけを表示する
   featured?: boolean;
 }
 
@@ -39,6 +41,8 @@ export interface AtCoderMilestone {
 export interface Session {
   date: string;
   time?: string;
+  // 発表時間(例: "45分")。日付・時刻の横に表示する
+  duration?: string;
   title: string;
   eventName?: string;
   eventUrl: string;
@@ -109,32 +113,43 @@ export const sessions: Session[] = [
     eventName: "JJUG CCC 2026 Fall",
     eventUrl: "https://ccc.java-users.jp/",
     sessionListUrl: "https://sessionize.com/api/v2/o3lp3zi7/view/GridSmart",
-    slideUrl: "https://speakerdeck.com/ryosukedtomita/jjug-2026-fall-nri-sponsor"
+    slideUrl: "https://speakerdeck.com/ryosukedtomita/jjug-2026-fall-nri-sponsor",
+    duration: "45分"
   },
   {
     date: "2026/08/28",
     title: "なぜ、Haskellは美しいと言われるのか?",
     eventName: "Netadashi Meetup #17",
     eventUrl: "https://peatix.com/event/5095532",
-    slideUrl: "https://ryosukedtomita.github.io/Slidev/2026-08-28/",
-    image: "./images/why-haskell-is-beautiful.webp"
+    slideUrl: "https://speakerdeck.com/ryosukedtomita/naze-haskell-ha-utsukushii-to-iwareru-no-ka",
+    image: "./images/why-haskell-is-beautiful.webp",
+    duration: "25分"
   }
 ];
 
 export const ltPresentations: LTPresentation[] = [
   {
+    date: "2026/12/15",
+    title: "Haskellから学んだ検証しやすいコードの書き方",
+    eventUrl: "https://yokohama-agile.connpass.com/event/413785/",
+    slideUrl: "https://speakerdeck.com/ryosukedtomita/2026-12-15-yokohamaagile",
+    duration: "5分"
+  },
+  {
     date: "2025/07/30",
     title: "TDDで開発がどう良くなったか",
     eventUrl: "https://increments.connpass.com/event/359655/",
     slideUrl: "https://speakerdeck.com/ryosukedtomita/number-qiitabash-tddde-zi-fen-no-kai-fa-gadoubian-watutaka",
-    youtubeUrl: "https://www.youtube.com/watch?v=PX61gLhpAO8"
+    youtubeUrl: "https://www.youtube.com/watch?v=PX61gLhpAO8",
+    duration: "10分"
   },
   {
     date: "2025/07/02",
     title: "MCPのセキュリティ",
     eventUrl: "https://increments.connpass.com/event/356654/",
     slideUrl: "https://speakerdeck.com/ryosukedtomita/number-qiitabash-mcpnosekiyuritei",
-    youtubeUrl: "https://www.youtube.com/watch?v=ahgWRiOqOrU"
+    youtubeUrl: "https://www.youtube.com/watch?v=ahgWRiOqOrU",
+    duration: "10分"
   },
   {
     date: "2025/05/28",
@@ -142,6 +157,7 @@ export const ltPresentations: LTPresentation[] = [
     eventUrl: "https://increments.connpass.com/event/351227/",
     slideUrl: "https://speakerdeck.com/ryosukedtomita/number-qiitabash-tdddeainishe-ji-imeziwochuan-eru",
     youtubeUrl: "https://www.youtube.com/watch?v=lP9SbkZCDSI",
+    duration: "10分",
     featured: true
   },
   {
@@ -149,7 +165,8 @@ export const ltPresentations: LTPresentation[] = [
     title: "ネット上のたくさんの誰かのおかげでエンジニアになれた話と\nQiitaを書くようになって得た知見の共有",
     eventUrl: "https://increments.connpass.com/event/347388/",
     slideUrl: "https://speakerdeck.com/ryosukedtomita/14",
-    youtubeUrl: "https://www.youtube.com/watch?v=lNkD_DECvtQ"
+    youtubeUrl: "https://www.youtube.com/watch?v=lNkD_DECvtQ",
+    duration: "10分"
   }
 ];
 

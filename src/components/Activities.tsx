@@ -14,17 +14,19 @@ const ossContributionsUrl = 'https://github.com/pulls?q=is:pr+is:merged+author:R
 interface CollapsibleSectionProps {
   title: string;
   items: ReactNode[];
-  // 折りたたみ時に表示するitemsの位置
+  // 折りたたみ時に最新(先頭)と並べて表示するitemsの位置
   featuredIndex?: number;
   showMoreLabel: string;
   showLessLabel: string;
 }
 
-// 1件だけを表示し、残りはボタンで展開する。
-// 見出しだけの折りたたみだと中身があることに気づきにくいため、1件は常に見せる
+// 最新(先頭)とfeaturedIndexの項目だけを表示し、残りはボタンで展開する。
+// 見出しだけの折りたたみだと中身があることに気づきにくいため、少なくとも1件は常に見せる
 function CollapsibleSection({ title, items, featuredIndex = 0, showMoreLabel, showLessLabel }: CollapsibleSectionProps) {
   const [expanded, setExpanded] = useState(false);
-  const hiddenCount = items.length - 1;
+  // 先頭とfeaturedIndexが同じなら1件だけになる。並びは元の順序(新しい順)を保つ
+  const visibleIndices = featuredIndex === 0 ? [0] : [0, featuredIndex];
+  const hiddenCount = items.length - visibleIndices.length;
 
   return (
     <div className="mb-12">
@@ -32,7 +34,7 @@ function CollapsibleSection({ title, items, featuredIndex = 0, showMoreLabel, sh
         {title}
       </h2>
       <div className="space-y-6">
-        {expanded ? items : items[featuredIndex]}
+        {expanded ? items : visibleIndices.map((index) => items[index])}
       </div>
       {hiddenCount > 0 && (
         <div className="mt-6 text-center">
@@ -185,6 +187,9 @@ export default function Activities() {
                 {session.time && (
                   <span className="text-xs ml-2">{session.time}</span>
                 )}
+                {session.duration && (
+                  <span className="text-xs ml-2">{session.duration}</span>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-4">
@@ -261,6 +266,9 @@ export default function Activities() {
               <div className="flex items-center text-gray-600 dark:text-gray-400 mb-4">
                 <Calendar className="w-4 h-4 mr-2" />
                 <span className="text-sm">{lt.date}</span>
+                {lt.duration && (
+                  <span className="text-xs ml-2">{lt.duration}</span>
+                )}
               </div>
             
               <div className="flex flex-wrap gap-4 mb-4">
@@ -352,15 +360,12 @@ export default function Activities() {
           {t.techBlog}
         </h2>
 
-        {/* Advent Calendar 2025 */}
+        {/* Qiita Advent Calendar(新しい年が上) */}
         <div className="mb-8 text-center">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">
-            Qiita Advent Calendar 2025
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">
+            Qiita Advent Calendar
           </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-            2025/12/01〜2025/12/11
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-col items-center gap-4">
             <a
               href="https://qiita.com/advent-calendar/2025/haskell-atcoder"
               target="_blank"
@@ -368,12 +373,23 @@ export default function Activities() {
               className="inline-flex items-center gap-2 bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 px-4 py-2 rounded-full hover:bg-teal-200 dark:hover:bg-teal-800 transition-colors"
             >
               <span className="font-medium">HaskellでAtCoderに参加してみた(11記事)</span>
+              <span className="text-sm">2025/12</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <a
+              href="https://qiita.com/advent-calendar/2024/sigma_security"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 px-4 py-2 rounded-full hover:bg-orange-200 dark:hover:bg-orange-800 transition-colors"
+            >
+              <span className="font-medium">セキュリティごった煮一人完走チャレンジ(25記事)</span>
+              <span className="text-sm">2024/12</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>
         </div>
 
-        {/* Rankings and Achievements */}
+        {/* Qiita Tech Spring */}
         <div className="mb-8 text-center">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">
             Qiita Tech Spring 2025
@@ -408,27 +424,6 @@ export default function Activities() {
             >
               <span className="font-medium">Advanced Organizations 達成</span>
               <span className="text-sm">(合計100いいね以上かつ合計20記事以上投稿)</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-
-        {/* Advent Calendar */}
-        <div className="mb-8 text-center">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">
-            Qiita Advent Calendar 2024
-          </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-            2024/12/01〜2024/12/25
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://qiita.com/advent-calendar/2024/sigma_security"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 px-4 py-2 rounded-full hover:bg-orange-200 dark:hover:bg-orange-800 transition-colors"
-            >
-              <span className="font-medium">セキュリティごった煮一人完走チャレンジ(25記事)</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>
