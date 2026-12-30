@@ -216,8 +216,11 @@ export interface AdventCalendar {
   title: string;
   url: string;
   articleCount: number;
-  // 一人アドベントカレンダーのフォロワー数ランキングで1位だった場合のみ指定する
-  followerRankingUrl?: string;
+  // followerRanking: 一人アドベントカレンダーのフォロワー数1位、completion: 25記事完走
+  achievement?: {
+    type: "followerRanking" | "completion";
+    url: string;
+  };
 }
 
 // 新しい年が上
@@ -227,19 +230,29 @@ export const adventCalendars: AdventCalendar[] = [
     title: "リスタート Haskell",
     url: "https://qiita.com/advent-calendar/2026/re-start-haskll",
     articleCount: 4,
-    followerRankingUrl: "https://qiita.com/advent-calendar/2026/ranking/subscriptions/categories/solo_advent_calendar"
+    achievement: {
+      type: "followerRanking",
+      url: "https://qiita.com/advent-calendar/2026/ranking/subscriptions/categories/solo_advent_calendar"
+    }
   },
   {
     year: 2025,
     title: "HaskellでAtCoderに参加してみた",
     url: "https://qiita.com/advent-calendar/2025/haskell-atcoder",
     articleCount: 11,
-    followerRankingUrl: "https://qiita.com/advent-calendar/2025/ranking/subscriptions/categories/solo_advent_calendar"
+    achievement: {
+      type: "followerRanking",
+      url: "https://qiita.com/advent-calendar/2025/ranking/subscriptions/categories/solo_advent_calendar"
+    }
   },
   {
     year: 2024,
     title: "セキュリティごった煮一人完走チャレンジ",
     url: "https://qiita.com/advent-calendar/2024/sigma_security",
-    articleCount: 25
+    articleCount: 25,
+    achievement: {
+      type: "completion",
+      url: "https://blog.qiita.com/adventcalendar-2024-qiitapresents-winners/"
+    }
   }
 ];

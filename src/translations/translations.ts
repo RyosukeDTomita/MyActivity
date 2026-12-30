@@ -94,7 +94,10 @@ export const translations = {
         material: "Material",
         recording: "Recording",
         techBlog: "Tech Blog",
-        adventCalendarRanking: "Ranked #1 by followers among solo Advent Calendars",
+        adventCalendarAchievements: {
+          followerRanking: "Ranked #1 by followers among solo Advent Calendars",
+          completion: "Completed all 25 articles"
+        },
         articleCountSuffix: " articles",
         viewArticle: "View Article",
         tags: "Tags"
@@ -196,7 +199,10 @@ export const translations = {
         material: "資料",
         recording: "録画",
         techBlog: "Tech Blog",
-        adventCalendarRanking: "一人アドベントカレンダー フォロワー数1位",
+        adventCalendarAchievements: {
+          followerRanking: "一人アドベントカレンダー フォロワー数1位",
+          completion: "25記事書いて完走"
+        },
         articleCountSuffix: "記事",
         viewArticle: "記事を見る",
         tags: "タグ"

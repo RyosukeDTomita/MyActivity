@@ -384,15 +384,15 @@ export default function Activities() {
                   >
                     {calendar.title}
                   </a>
-                  {calendar.followerRankingUrl && (
+                  {calendar.achievement && (
                     <a
-                      href={calendar.followerRankingUrl}
+                      href={calendar.achievement.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="relative z-10 mt-1 flex w-fit items-center gap-1.5 text-sm text-amber-700 dark:text-amber-400 hover:underline"
                     >
                       <Trophy className="w-4 h-4 shrink-0" />
-                      <span>{t.adventCalendarRanking}</span>
+                      <span>{t.adventCalendarAchievements[calendar.achievement.type]}</span>
                     </a>
                   )}
                 </div>
