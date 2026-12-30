@@ -210,3 +210,35 @@ export function getYouTubeEmbedUrl(url: string): string | null {
   const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
   return match ? `https://www.youtube.com/embed/${match[1]}` : null;
 }
+
+export interface AdventCalendar {
+  year: number;
+  title: string;
+  url: string;
+  articleCount: number;
+  // 一人アドベントカレンダーのフォロワー数ランキングで1位だった場合のみ指定する
+  followerRankingUrl?: string;
+}
+
+// 新しい年が上
+export const adventCalendars: AdventCalendar[] = [
+  {
+    year: 2026,
+    title: "リスタート Haskell",
+    url: "https://qiita.com/advent-calendar/2026/re-start-haskll",
+    articleCount: 4,
+    followerRankingUrl: "https://qiita.com/advent-calendar/2026/ranking/subscriptions/categories/solo_advent_calendar"
+  },
+  {
+    year: 2025,
+    title: "HaskellでAtCoderに参加してみた",
+    url: "https://qiita.com/advent-calendar/2025/haskell-atcoder",
+    articleCount: 11
+  },
+  {
+    year: 2024,
+    title: "セキュリティごった煮一人完走チャレンジ",
+    url: "https://qiita.com/advent-calendar/2024/sigma_security",
+    articleCount: 25
+  }
+];

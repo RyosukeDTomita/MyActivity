@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import { Calendar, ExternalLink, Presentation, Podcast, Music, Play, BookOpen, Hash, Trophy, ChevronDown } from 'lucide-react';
-import { ltPresentations, podcastAppearances, sessions, techBlogPosts, internalStudySessions, atCoderMilestones, getYouTubeEmbedUrl } from '@/data/activitiesData';
+import { adventCalendars, ltPresentations, podcastAppearances, sessions, techBlogPosts, internalStudySessions, atCoderMilestones, getYouTubeEmbedUrl } from '@/data/activitiesData';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations/translations';
 import { GithubIcon } from '@/components/BrandIcons';
@@ -360,33 +360,48 @@ export default function Activities() {
           {t.techBlog}
         </h2>
 
-        {/* Qiita Advent Calendar(新しい年が上) */}
-        <div className="mb-8 text-center">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">
+        {/* Qiita Advent Calendar */}
+        <div className="mb-8">
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 text-center">
             Qiita Advent Calendar
           </h3>
-          <div className="flex flex-col items-center gap-4">
-            <a
-              href="https://qiita.com/advent-calendar/2025/haskell-atcoder"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 px-4 py-2 rounded-full hover:bg-teal-200 dark:hover:bg-teal-800 transition-colors"
-            >
-              <span className="font-medium">HaskellでAtCoderに参加してみた(11記事)</span>
-              <span className="text-sm">2025/12</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-            <a
-              href="https://qiita.com/advent-calendar/2024/sigma_security"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 px-4 py-2 rounded-full hover:bg-orange-200 dark:hover:bg-orange-800 transition-colors"
-            >
-              <span className="font-medium">セキュリティごった煮一人完走チャレンジ(25記事)</span>
-              <span className="text-sm">2024/12</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
+          <ul className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-md divide-y divide-gray-200 dark:divide-slate-700">
+            {adventCalendars.map((calendar) => (
+              <li
+                key={calendar.url}
+                className="group relative flex items-baseline gap-4 sm:gap-6 px-4 sm:px-6 py-4 hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors"
+              >
+                <span className="shrink-0 text-sm tabular-nums text-gray-500 dark:text-gray-400">
+                  {calendar.year}
+                </span>
+                <div className="min-w-0 flex-1">
+                  {/* after:で行全体をクリック範囲にする */}
+                  <a
+                    href={calendar.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors after:absolute after:inset-0"
+                  >
+                    {calendar.title}
+                  </a>
+                  {calendar.followerRankingUrl && (
+                    <a
+                      href={calendar.followerRankingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative z-10 mt-1 flex w-fit items-center gap-1.5 text-sm text-amber-700 dark:text-amber-400 hover:underline"
+                    >
+                      <Trophy className="w-4 h-4 shrink-0" />
+                      <span>{t.adventCalendarRanking}</span>
+                    </a>
+                  )}
+                </div>
+                <span className="shrink-0 text-sm tabular-nums text-gray-500 dark:text-gray-400">
+                  {calendar.articleCount}{t.articleCountSuffix}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Qiita Tech Spring */}
