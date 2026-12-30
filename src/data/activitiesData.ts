@@ -233,7 +233,8 @@ export const adventCalendars: AdventCalendar[] = [
     year: 2025,
     title: "HaskellでAtCoderに参加してみた",
     url: "https://qiita.com/advent-calendar/2025/haskell-atcoder",
-    articleCount: 11
+    articleCount: 11,
+    followerRankingUrl: "https://qiita.com/advent-calendar/2025/ranking/subscriptions/categories/solo_advent_calendar"
   },
   {
     year: 2024,
